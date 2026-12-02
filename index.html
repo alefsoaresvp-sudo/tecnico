@@ -34,7 +34,7 @@ const chapters=[
 ];
 let level=0,player,cam=0,score=0,lives=3,got=[],running=false,keys={},last=0,toastTimer=0,seenFacts=[];
 function resetPlayer(){player={x:55,y:360,vx:0,vy:0,w:32,h:48,on:false,inv:0}}
-function loadLevel(){const l=chapters[level];got=[];seenFacts=[];cam=0;resetPlayer();$('chapter').textContent=l.title;$('stage').textContent=level+1;$('score').textContent=score;$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('bar').style.width='0%';$('objective').textContent=l.name+' — '+l.desc;showStory('MISSÃO: '+l.name,l.desc)}
+function loadLevel(){const l=chapters[level];got=[];seenFacts=[];cam=0;resetPlayer();$('chapter').textContent=l.title;$('stage').textContent=level+1;$('score').textContent=got.length;$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('bar').style.width='0%';$('objective').textContent=l.name+' — '+l.desc;showStory('MISSÃO: '+l.name,l.desc)}
 function showStory(t,d){$('storyTitle').textContent=t;$('storyText').textContent=d;$('story').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('story').classList.remove('show'),4300)}
 function overlay(title,text,button){$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').style.display='grid';running=false}
 function start(){ $('overlay').style.display='none';running=true;last=performance.now();requestAnimationFrame(loop)}
@@ -59,7 +59,7 @@ for(const [x,y,w,h] of l.platforms){if(p.vy>=0&&p.x+p.w>x&&p.x<x+w&&p.y+p.h>=y&&
 if(p.y>H+100){loseLife();return}
 p.x=Math.max(0,Math.min(l.end+100,p.x));
 l.hazards.forEach(([x,y,w,h])=>{if(collide(p,{x,y:y-7,w,h:h+7})&&p.inv<=0)loseLife()});
-l.coins.forEach(([x,y],i)=>{if(!got.includes(i)&&Math.hypot(p.x+16-x,p.y+20-y)<28){got.push(i);score++;$('score').textContent=score;$('bar').style.width=(got.length/3*100)+'%';showStory('FRAGMENTO DE MEMÓRIA',i===0?'Memória preservada. Cada conquista foi construída por pessoas e comunidades reais.':'Você encontrou mais um símbolo. A história também é feita de resistência coletiva.')}});
+l.coins.forEach(([x,y],i)=>{if(!got.includes(i)&&Math.hypot(p.x+16-x,p.y+20-y)<28){got.push(i);score++;$('score').textContent=got.length;$('bar').style.width=(got.length/3*100)+'%';showStory('FRAGMENTO DE MEMÓRIA',i===0?'Memória preservada. Cada conquista foi construída por pessoas e comunidades reais.':'Você encontrou mais um símbolo. A história também é feita de resistência coletiva.')}});
 l.facts.forEach((f,i)=>{if(!seenFacts.includes(i)&&Math.abs((p.x+16)-f.x)<35){seenFacts.push(i);showStory(f.t,f.d)}});
 if(p.x>l.end-20){if(got.length===3){level++;if(level>=chapters.length){overlay('JORNADA CONCLUÍDA','Você atravessou três períodos históricos e reuniu '+score+' fragmentos de memória. A história da população negra não termina aqui: ela continua sendo construída no presente.','JOGAR NOVAMENTE')}else{overlay('FASE CONCLUÍDA', 'Você reuniu os três fragmentos. Próxima etapa: '+chapters[level].name+'.','PRÓXIMA FASE')}}else{showStory('FALTAM FRAGMENTOS','Explore a fase e encontre os '+(3-got.length)+' símbolo(s) restante(s) antes de atravessar o portal.');p.x=l.end-35}}
 if(p.inv>0)p.inv-=dt;cam=Math.max(0,Math.min(l.end-W+100,p.x-300))}
