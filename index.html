@@ -1,75 +1,128 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111827"><title>Rota da Liberdade — Aventura 2D</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111b24">
+<meta name="description" content="Rota da Liberdade: aventura 2D sobre memória, história e resistência negra no Brasil.">
+<title>Rota da Liberdade — Aventura 2D</title>
 <style>
-:root{color-scheme:dark;--gold:#f5c45e;--cream:#fff3d8;--ink:#111827}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#34445d 0,#171f30 48%,#0d1422 100%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:18px}
-.wrap{width:min(100%,1050px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 12px}.brand{display:flex;align-items:center;gap:11px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f4c65e,#dc7d3d);display:grid;place-items:center;color:#241a13;font-size:24px;box-shadow:0 5px 20px #0005}.eyebrow{font-size:11px;letter-spacing:.19em;color:#e9bb62;font-weight:800;text-transform:uppercase}.brand h1{font-size:clamp(19px,3vw,26px);line-height:1.1;margin:2px 0 0}.tag{font-size:12px;color:#b9c5d8;border:1px solid #ffffff22;padding:8px 11px;border-radius:999px;white-space:nowrap}
-.gameframe{position:relative;border:1px solid #ffffff22;border-radius:20px;overflow:hidden;background:#172238;box-shadow:0 22px 70px #0008}.topbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#101827;border-bottom:1px solid #ffffff16;gap:10px}.chapter{font-size:13px;font-weight:800;color:#f6d78d}.stats{display:flex;gap:16px;font-size:12px;color:#c5cede}.stats b{color:#fff}.canvasbox{position:relative;width:100%;aspect-ratio:16/9;min-height:230px;background:#1a2940}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#09111bd9;padding:18px;z-index:4}.panel{width:min(480px,100%);text-align:center;padding:26px 24px;border-radius:18px;background:linear-gradient(145deg,#26364b,#172235);border:1px solid #ffffff2b;box-shadow:0 15px 50px #0008}.panel .symbol{font-size:42px;margin-bottom:6px}.panel h2{font-size:clamp(22px,4vw,32px);margin:0 0 8px}.panel p{color:#c7d0de;line-height:1.55;margin:0 auto 18px;max-width:390px;font-size:14px}.btn{border:0;border-radius:11px;padding:12px 20px;background:linear-gradient(135deg,#ffd777,#e99b47);color:#251b12;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #a75d2b}.btn:active{transform:translateY(2px);box-shadow:0 3px 0 #a75d2b}.story{position:absolute;left:50%;top:15px;transform:translateX(-50%);width:min(520px,90%);padding:13px 16px;border:1px solid #f5c45e77;border-radius:13px;background:#111827ed;text-align:center;z-index:2;box-shadow:0 8px 24px #0007;pointer-events:none;opacity:0;transition:opacity .25s}.story.show{opacity:1}.story strong{display:block;color:#f6d78d;margin-bottom:4px}.story span{font-size:12px;line-height:1.4;color:#e3e8ef}
-.controls{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#111827;gap:10px}.hint{font-size:12px;color:#aab6c9;line-height:1.5}.mobile{display:none;gap:9px}.pad{width:52px;height:48px;border-radius:12px;border:1px solid #ffffff35;background:#29374b;color:white;font-size:20px;font-weight:900;touch-action:none;user-select:none}.pad.jump{width:76px;background:#8d542c;border-color:#e8b55b}.below{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px}.info{border:1px solid #ffffff1c;background:#ffffff08;border-radius:14px;padding:14px 16px}.info h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e9bb62;margin:0 0 6px}.info p{font-size:12px;line-height:1.5;color:#b9c5d8;margin:0}.progress{height:6px;background:#ffffff19;border-radius:99px;margin-top:10px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e28a42,#ffda7b);transition:width .2s}
-@media(max-width:650px){body{padding:10px}.tag{display:none}.below{grid-template-columns:1fr}.canvasbox{min-height:220px;aspect-ratio:4/3}.controls{padding:10px}.mobile{display:flex}.hint{font-size:10px;max-width:150px}.topbar{height:47px;padding:0 11px}.stats{gap:9px;font-size:11px}}
+:root{--ink:#111b24;--panel:#172631;--line:#ffffff20;--cream:#fff5df;--muted:#c3cbd0;--gold:#f1c66b;--orange:#db8750}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#344c54 0,#182731 48%,#101820 100%);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px}
+.shell{width:min(1100px,100%);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
+.brand{display:flex;align-items:center;gap:12px}.crest{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#ffdf91,#d77b43);display:grid;place-items:center;color:#342317;font-weight:1000;font-size:19px;box-shadow:0 5px 18px #0005;letter-spacing:-2px}.kicker{font-size:10px;letter-spacing:.2em;font-weight:900;color:#e9bd71;text-transform:uppercase}.brand h1{font-size:clamp(20px,3vw,28px);margin:2px 0 0;letter-spacing:-.04em}.school{font-size:11px;color:#c4cdd0;border:1px solid var(--line);border-radius:999px;padding:9px 12px}
+.frame{border:1px solid #ffffff24;border-radius:20px;overflow:hidden;background:#121f29;box-shadow:0 24px 80px #0008}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:#101b24;border-bottom:1px solid var(--line);min-height:58px}
+.chapter{min-width:0}.chapter small{display:block;color:#c49a61;font-size:9px;font-weight:900;letter-spacing:.18em}.chapter strong{font-size:13px;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metrics{display:flex;gap:14px;align-items:center;font-size:11px;color:#b9c4c8;white-space:nowrap}.metric b{color:#fff;font-variant-numeric:tabular-nums}.gems{letter-spacing:2px;color:#f3cf77}
+.stage{position:relative;aspect-ratio:16/9;min-height:270px;background:#1b3440}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+.toast{position:absolute;top:14px;left:50%;transform:translateX(-50%) translateY(-8px);width:min(560px,calc(100% - 28px));padding:10px 14px;background:#101a22ed;border:1px solid #e8bd6c88;border-radius:12px;box-shadow:0 10px 28px #0007;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;z-index:2}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast b{display:block;color:#f1ce80;font-size:12px;letter-spacing:.04em}.toast span{display:block;font-size:12px;line-height:1.35;color:#e1e7e5;margin-top:2px}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#0b141bdc;z-index:5}
+.card{width:min(440px,100%);padding:24px;border-radius:18px;border:1px solid #ffffff30;background:linear-gradient(145deg,#2a3e46,#17242d);box-shadow:0 18px 60px #0009;text-align:left}
+.card .overline{font-size:10px;color:#efc776;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.card h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.04em;line-height:1.05;margin:7px 0 9px}
+.card p{font-size:13px;color:#d0d9d8;line-height:1.5;margin:0 0 16px}
+.card .instruction{padding:10px 12px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff17;font-size:11px;color:#d6dddd;line-height:1.5;margin-bottom:17px}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 20px;border:0;border-radius:11px;background:linear-gradient(135deg,#ffdf91,#dc8a4c);color:#2b2018;font-size:12px;font-weight:1000;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 0 #99572f}
+.action:active{transform:translateY(2px);box-shadow:0 2px 0 #99572f}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#101b24;border-top:1px solid var(--line)}
+.quest{min-width:0}.quest label{display:block;color:#c69c61;font-size:9px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}.quest strong{font-size:12px;color:#edf0e8;font-weight:700}.bar{width:150px;height:5px;background:#ffffff1d;border-radius:20px;overflow:hidden;margin-top:6px}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#d8864c,#ffdc88);transition:width .2s}
+.keyhelp{font-size:10px;color:#aebdc0;text-align:right;line-height:1.5}.key{display:inline-block;border:1px solid #ffffff3c;border-bottom-width:2px;background:#ffffff0b;border-radius:5px;padding:1px 5px;color:#f2f0df;font-weight:800}
+.touch{display:none;gap:7px;align-items:center}.pad{height:42px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid #ffffff35;background:#263b43;color:#fff;font-weight:900;font-size:17px;touch-action:none;user-select:none}.pad.jump{min-width:70px;background:#825132;border-color:#deb36b;font-size:11px;letter-spacing:.06em}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 3px;color:#91a1a5;font-size:10px}.footer a{color:#e6c27f;text-decoration:none;border-bottom:1px solid #e6c27f66}
+@media(max-width:680px){body{padding:9px}.school{display:none}.stage{aspect-ratio:4/3;min-height:250px}.hud{padding:9px 10px;min-height:52px}.chapter strong{font-size:11px}.metrics{gap:8px;font-size:10px}.bottom{padding:9px 10px}.keyhelp{display:none}.touch{display:flex}.bar{width:120px}.footer{font-size:9px}.card{padding:20px}}
+@media(max-height:600px) and (min-width:681px){body{padding:8px}.stage{min-height:220px;max-height:64vh}.hud{min-height:48px;padding:7px 13px}.bottom{padding:8px 13px}}
 </style>
 </head>
-<body><main class="wrap">
-<header><div class="brand"><div class="mark">✊🏿</div><div><div class="eyebrow">Aventura histórica • 2D</div><h1>Rota da Liberdade</h1></div></div><div class="tag">3º Ano do Ensino Médio · Consciência Negra</div></header>
-<section class="gameframe">
-<div class="topbar"><div class="chapter" id="chapter">PRÓLOGO · A JORNADA COMEÇA</div><div class="stats"><span>◆ <b id="score">0</b>/3</span><span>FASE <b id="stage">1</b>/3</span><span>VIDAS <b id="lives">♥♥♥</b></span></div></div>
-<div class="canvasbox"><canvas id="game" width="960" height="540" aria-label="Jogo de plataforma 2D Rota da Liberdade"></canvas><div class="story" id="story"><strong id="storyTitle"></strong><span id="storyText"></span></div>
-<div class="overlay" id="overlay"><div class="panel"><div class="symbol">✊🏿</div><div class="eyebrow">Uma jornada pela memória</div><h2 id="overlayTitle">Rota da Liberdade</h2><p id="overlayText">Atravesse cenários inspirados na história do Brasil, reúna símbolos de memória e resistência e descubra personagens que transformaram o país. Não é uma corrida para apagar o passado: é uma jornada para conhecê-lo.</p><button class="btn" id="start">COMEÇAR JORNADA</button></div></div>
-</div>
-<div class="controls"><div class="hint">Mover: <b>← →</b> ou <b>A / D</b><br>Pular: <b>ESPAÇO</b> ou <b>↑</b> · Alcance o portal!</div><div class="mobile"><button class="pad" data-key="left">◀</button><button class="pad" data-key="right">▶</button><button class="pad jump" data-key="jump">PULAR ↑</button></div></div>
+<body>
+<main class="shell">
+<header>
+ <div class="brand"><div class="crest">RL</div><div><div class="kicker">Aventura histórica em 2D</div><h1>Rota da Liberdade</h1></div></div>
+ <div class="school">3º ANO · SEMANA DA CONSCIÊNCIA NEGRA</div>
+</header>
+<section class="frame" aria-label="Jogo Rota da Liberdade">
+ <div class="hud">
+  <div class="chapter"><small id="phaseLabel">FASE 01 / 03</small><strong id="phaseName">Palmares — caminhos de resistência</strong></div>
+  <div class="metrics"><span class="metric">MEMÓRIAS <b id="memoryCount" class="gems">◇◇◇</b></span><span class="metric">VIDAS <b id="lifeCount">♥♥♥</b></span><span class="metric">TEMPO <b id="clock">00:00</b></span></div>
+ </div>
+ <div class="stage">
+  <canvas id="screen" width="960" height="540" aria-label="Personagem e cenário de plataforma 2D"></canvas>
+  <div class="toast" id="toast"><b id="toastTitle"></b><span id="toastBody"></span></div>
+  <div class="overlay" id="overlay"><div class="card">
+   <div class="overline" id="cardOverline">UMA JORNADA PELA MEMÓRIA</div><h2 id="cardTitle">A história não fica parada.</h2>
+   <p id="cardText">Atravesse três momentos da história negra no Brasil. Encontre as memórias, converse com quem guarda essa história e alcance o final da rota.</p>
+   <div class="instruction" id="cardInstruction"><b>JOGAR:</b> <span class="key">A</span> <span class="key">D</span> ou <span class="key">←</span> <span class="key">→</span> para andar · <span class="key">ESPAÇO</span> para pular. No celular, use os botões na tela.</div>
+   <button class="action" id="action">COMEÇAR</button>
+  </div></div>
+ </div>
+ <div class="bottom">
+  <div class="quest"><label>MISSÃO</label><strong id="questText">Encontre 3 memórias e alcance o portal.</strong><div class="bar"><i id="questBar"></i></div></div>
+  <div class="keyhelp"><span class="key">A</span> <span class="key">D</span> mover &nbsp; <span class="key">ESPAÇO</span> pular</div>
+  <div class="touch"><button class="pad" data-key="left" aria-label="Mover para a esquerda">◀</button><button class="pad" data-key="right" aria-label="Mover para a direita">▶</button><button class="pad jump" data-key="jump">PULAR</button></div>
+ </div>
 </section>
-<div class="below"><div class="info"><h3>Objetivo da fase</h3><p id="objective">Encontre os 3 símbolos de memória e chegue ao portal dourado. Evite os obstáculos pelo caminho.</p><div class="progress"><i id="bar"></i></div></div><div class="info"><h3>Controles e aprendizado</h3><p>Explore, salte e colete os fragmentos. Ao tocar em marcos históricos, uma nota contextual aparece na tela. O progresso é salvo durante esta sessão.</p></div></div>
+<div class="footer"><span>Uma experiência curta de história, memória e resistência.</span><a href="FICHA_DO_JOGO.md" target="_blank" rel="noopener">Sobre o projeto e fontes</a></div>
 </main>
 <script>
-(()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=960,H=540;
-const $=id=>document.getElementById(id);
-const chapters=[
-{title:'FASE 1 · QUILOMBOS E RESISTÊNCIA',name:'Palmares: liberdade em movimento',desc:'No século XVII, o Quilombo dos Palmares tornou-se um dos maiores símbolos de resistência à escravidão na América portuguesa.',sky:['#263d57','#d17c4a'],ground:'#394b42',platforms:[[0,465,330,75],[390,420,170,22],[620,370,150,22],[820,465,350,75]],coins:[[170,410],[455,365],[685,315]],hazards:[[335,447,45,18],[570,447,54,18],[775,447,38,18]],facts:[{x:90,t:'DANDARA DOS PALMARES',d:'Dandara participou da defesa de Palmares. Sua trajetória representa a liderança e a resistência das mulheres negras.'},{x:520,t:'QUILOMBO DOS PALMARES',d:'Palmares reuniu comunidades que construíram formas próprias de organização, proteção e liberdade.'}],end:1040},
-{title:'FASE 2 · ABOLIÇÃO E SEUS LIMITES',name:'1888: uma liberdade incompleta',desc:'A Lei Áurea aboliu juridicamente a escravidão em 13 de maio de 1888, mas não garantiu terra, renda, moradia ou reparação à população liberta.',sky:['#34465e','#d99a5d'],ground:'#465047',platforms:[[0,465,260,75],[320,410,150,22],[530,355,150,22],[740,410,140,22],[940,465,360,75]],coins:[[135,410],[590,300],[795,355]],hazards:[[265,447,45,18],[485,447,35,18],[690,447,40,18],[900,447,32,18]],facts:[{x:350,t:'13 DE MAIO DE 1888',d:'A Lei Áurea encerrou legalmente a escravidão no Brasil. A abolição não foi acompanhada de políticas de inclusão.'},{x:760,t:'PÓS-ABOLIÇÃO',d:'A população negra seguiu enfrentando desigualdades estruturais. Liberdade legal não significou igualdade de condições.'}],end:1160},
-{title:'FASE 3 · CONQUISTAS E CONTINUIDADE',name:'Direitos, memória e futuro',desc:'A luta por igualdade continuou: a Constituição de 1988 reconheceu direitos fundamentais e a Lei 10.639/2003 tornou obrigatório o ensino de história e cultura afro-brasileira.',sky:['#253e50','#bb8051'],ground:'#3e5149',platforms:[[0,465,300,75],[350,405,155,22],[565,345,150,22],[780,395,155,22],[1010,465,430,75]],coins:[[170,410],[625,290],[855,340]],hazards:[[305,447,34,18],[520,447,34,18],[730,447,38,18],[955,447,36,18]],facts:[{x:390,t:'CONSTITUIÇÃO DE 1988',d:'A Constituição Federal reafirmou a igualdade e criminalizou o racismo, resultado de lutas históricas do movimento negro.'},{x:820,t:'LEI 10.639/2003',d:'A lei tornou obrigatório o ensino de história e cultura afro-brasileira nas escolas. Conhecer essa história também é construir futuro.'}],end:1240}
+(function(){
+'use strict';
+const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),W=960,H=540;
+const el=id=>document.getElementById(id);
+const stages=[
+ {name:'Palmares — caminhos de resistência',label:'FASE 01 / 03',theme:'forest',width:2180,
+  platforms:[[0,468,380,72],[430,420,170,22],[650,365,190,22],[890,430,230,22],[1170,385,180,22],[1410,430,190,22],[1650,468,580,72]],
+  shards:[[230,414],[720,317],[1260,337]],hazards:[{x:385,y:450,w:38,h:18,type:'roots'},{x:845,y:447,w:35,h:20,type:'roots'},{x:1370,y:447,w:38,h:20,type:'roots'}],
+  npcs:[{x:95,name:'Dandara',line:'Palmares foi construído por pessoas que escolheram resistir. Leve essa memória adiante.'},{x:1040,name:'Voz de Palmares',line:'Um quilombo era também comunidade: trabalho, cultura, proteção e organização coletiva.'}],
+  gate:2050,objective:'Reúna 3 memórias e atravesse o portal.',title:'A memória abre caminhos'},
+ {name:'1888 — liberdade em disputa',label:'FASE 02 / 03',theme:'city',width:2240,
+  platforms:[[0,468,330,72],[375,415,190,22],[605,468,270,72],[915,410,190,22],[1150,355,190,22],[1390,410,210,22],[1640,468,610,72]],
+  shards:[[190,414],[1000,360],[1450,360]],hazards:[{x:338,y:447,w:33,h:20,type:'crate'},{x:875,y:447,w:35,h:20,type:'crate'},{x:1338,y:447,w:38,h:20,type:'crate'}],
+  npcs:[{x:110,name:'Maria',line:'A Lei Áurea foi assinada em 13 de maio de 1888. Mas a liberdade não trouxe igualdade.'},{x:1185,name:'Jornalista',line:'Sem políticas de inclusão, a população negra seguiu enfrentando desigualdades após a abolição.'}],
+  gate:2110,objective:'Encontre as 3 memórias da abolição e siga em frente.',title:'A liberdade precisava de justiça'},
+ {name:'Hoje — memória que transforma',label:'FASE 03 / 03',theme:'future',width:2250,
+  platforms:[[0,468,300,72],[350,410,170,22],[570,350,185,22],[800,415,220,22],[1065,360,190,22],[1300,415,200,22],[1540,468,710,72]],
+  shards:[[180,414],[665,302],[1160,312]],hazards:[{x:307,y:447,w:35,h:20,type:'block'},{x:765,y:447,w:38,h:20,type:'block'},{x:1260,y:447,w:38,h:20,type:'block'}],
+  npcs:[{x:95,name:'Estudante',line:'Conhecer a história afro-brasileira é reconhecer quem ajudou a construir o país.'},{x:1050,name:'Professora',line:'A Lei 10.639/2003 tornou obrigatório ensinar história e cultura afro-brasileira nas escolas.'}],
+  gate:2110,objective:'Colete as últimas memórias e complete a rota.',title:'O futuro também é construído'}
 ];
-let level=0,player,cam=0,score=0,lives=3,got=[],running=false,keys={},last=0,toastTimer=0,seenFacts=[];
-function resetPlayer(){player={x:55,y:360,vx:0,vy:0,w:32,h:48,on:false,inv:0}}
-function loadLevel(){const l=chapters[level];got=[];seenFacts=[];cam=0;resetPlayer();$('chapter').textContent=l.title;$('stage').textContent=level+1;$('score').textContent=got.length;$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('bar').style.width='0%';$('objective').textContent=l.name+' — '+l.desc;showStory('MISSÃO: '+l.name,l.desc)}
-function showStory(t,d){$('storyTitle').textContent=t;$('storyText').textContent=d;$('story').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('story').classList.remove('show'),4300)}
-function overlay(title,text,button){$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').style.display='grid';running=false}
-function start(){ $('overlay').style.display='none';running=true;last=performance.now();requestAnimationFrame(loop)}
+let stageIndex=0,stage,player,camera=0,memories=[],lives=3,elapsed=0,running=false,keys={left:false,right:false},last=0,toastTimer=0,dialogueSeen=[],levelStart=0;
+function resetPlayer(){player={x:42,y:390,w:31,h:48,vx:0,vy:0,ground:false,inv:0}}
+function updateHud(){el('phaseLabel').textContent=stage.label;el('phaseName').textContent=stage.name;el('memoryCount').textContent='◆'.repeat(memories.length)+'◇'.repeat(3-memories.length);el('lifeCount').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);el('questText').textContent=stage.objective;el('questBar').style.width=(memories.length/3*100)+'%'}
+function toast(title,body,duration){el('toastTitle').textContent=title;el('toastBody').textContent=body;el('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toast').classList.remove('show'),duration||3800)}
+function loadStage(){stage=stages[stageIndex];memories=[];dialogueSeen=[];camera=0;elapsed=0;levelStart=performance.now();resetPlayer();updateHud();toast(stage.title,stageIndex===0?'Comece pela esquerda e avance. Os brilhos dourados são memórias.':'Nova paisagem, novos caminhos. Siga os brilhos dourados.',3600)}
+function showCard(over,title,text,button){el('cardOverline').textContent=over;el('cardTitle').textContent=title;el('cardText').textContent=text;el('action').textContent=button;el('overlay').style.display='grid';running=false}
+function begin(){el('overlay').style.display='none';running=true;last=performance.now();requestAnimationFrame(loop)}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function round(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawBackground(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,chapters[level].sky[0]);g.addColorStop(1,chapters[level].sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-for(let i=0;i<7;i++){let x=((i*190-cam*.22)%(W+250)+W+250)%(W+250)-100;ctx.fillStyle='#172c3d55';ctx.beginPath();ctx.moveTo(x,365);ctx.lineTo(x+90,190+(i%3)*35);ctx.lineTo(x+200,365);ctx.fill()}
-for(let i=0;i<10;i++){let x=((i*130-cam*.45)%(W+160)+W+160)%(W+160)-80;rect(x,320+(i%3)*22,5,50,'#172b31');round(x-22,285+(i%3)*22,50,48,20,'#29483d')}
-ctx.fillStyle='#f7d58a';ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(790,100,35,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
-function drawWorld(){const l=chapters[level];drawBackground();ctx.save();ctx.translate(-cam,0);
-l.platforms.forEach(([x,y,w,h],i)=>{rect(x,y,w,h,l.ground);rect(x,y,w,8,'#b58a55');for(let k=0;k<w;k+=32)rect(x+k,y+18,2,5,'#ffffff14')});
-l.hazards.forEach(([x,y,w,h])=>{ctx.fillStyle='#d66d4f';ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x+w/2,y-12);ctx.lineTo(x+w,y+h);ctx.fill();rect(x,y+h-4,w,4,'#7d382e')});
-l.coins.forEach(([x,y],i)=>{if(got.includes(i))return;ctx.save();ctx.translate(x,y+Math.sin(performance.now()/260+i)*4);ctx.fillStyle='#ffdc78';ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a9672f';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#8a4b25';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText('✦',0,5);ctx.restore()});
-let ex=l.end;ctx.shadowColor='#ffd36c';ctx.shadowBlur=22;round(ex,360,38,105,12,'#f2bd59');ctx.shadowBlur=0;round(ex+8,371,22,94,8,'#503b2d');ctx.fillStyle='#fff0b4';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('FIM',ex+19,350);
-drawPlayer();ctx.restore()}
-function drawPlayer(){const p=player;ctx.save();ctx.translate(p.x,p.y);if(p.inv>0&&Math.floor(performance.now()/90)%2)ctx.globalAlpha=.45;
-round(5,8,24,37,7,'#e4a05c');round(3,1,26,17,8,'#30221f');round(6,2,20,14,7,'#633a2a');round(8,20,6,4,2,'#f3c27c');round(19,20,6,4,2,'#f3c27c');rect(12,19,3,3,'#171717');rect(21,19,3,3,'#171717');rect(14,27,8,2,'#6c2d2a');round(1,43,13,5,2,'#252b3b');round(18,43,13,5,2,'#252b3b');rect(0,27,5,17,'#d98c50');rect(27,27,5,17,'#d98c50');ctx.restore()}
-function collide(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
-function update(dt){const p=player,l=chapters[level],speed=255;
-p.vx=(keys.right?1:0)-(keys.left?1:0);p.vx*=speed;p.x+=p.vx*dt;p.vy+=1450*dt;p.y+=p.vy*dt;p.on=false;
-for(const [x,y,w,h] of l.platforms){if(p.vy>=0&&p.x+p.w>x&&p.x<x+w&&p.y+p.h>=y&&p.y+p.h-p.vy*dt<=y){p.y=y-p.h;p.vy=0;p.on=true}}
-if(p.y>H+100){loseLife();return}
-p.x=Math.max(0,Math.min(l.end+100,p.x));
-l.hazards.forEach(([x,y,w,h])=>{if(collide(p,{x,y:y-7,w,h:h+7})&&p.inv<=0)loseLife()});
-l.coins.forEach(([x,y],i)=>{if(!got.includes(i)&&Math.hypot(p.x+16-x,p.y+20-y)<28){got.push(i);score++;$('score').textContent=got.length;$('bar').style.width=(got.length/3*100)+'%';showStory('FRAGMENTO DE MEMÓRIA',i===0?'Memória preservada. Cada conquista foi construída por pessoas e comunidades reais.':'Você encontrou mais um símbolo. A história também é feita de resistência coletiva.')}});
-l.facts.forEach((f,i)=>{if(!seenFacts.includes(i)&&Math.abs((p.x+16)-f.x)<35){seenFacts.push(i);showStory(f.t,f.d)}});
-if(p.x>l.end-20){if(got.length===3){level++;if(level>=chapters.length){overlay('JORNADA CONCLUÍDA','Você atravessou três períodos históricos e reuniu '+score+' fragmentos de memória. A história da população negra não termina aqui: ela continua sendo construída no presente.','JOGAR NOVAMENTE')}else{overlay('FASE CONCLUÍDA', 'Você reuniu os três fragmentos. Próxima etapa: '+chapters[level].name+'.','PRÓXIMA FASE')}}else{showStory('FALTAM FRAGMENTOS','Explore a fase e encontre os '+(3-got.length)+' símbolo(s) restante(s) antes de atravessar o portal.');p.x=l.end-35}}
-if(p.inv>0)p.inv-=dt;cam=Math.max(0,Math.min(l.end-W+100,p.x-300))}
-function loseLife(){lives--;if(lives<=0){$('lives').textContent='♡♡♡';overlay('FIM DE JOGO','As vidas acabaram. Recomece a fase e use os saltos para evitar os obstáculos. Sua pontuação foi '+score+'.','TENTAR DE NOVO')}else{$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);resetPlayer();player.inv=1.6;showStory('TENTE OUTRA VEZ','Você perdeu uma vida, mas a jornada continua. Observe os obstáculos e calcule o salto.')} }
-function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.033);last=now;update(dt);drawWorld();if(running)requestAnimationFrame(loop)}
-function jump(){if(running&&player.on){player.vy=-590;player.on=false}}
-document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=true;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=true;if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w')jump()});
-document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=false});
-document.querySelectorAll('.pad').forEach(b=>{const k=b.dataset.key,down=e=>{e.preventDefault();if(k==='jump')jump();else keys[k]=true},up=e=>{e.preventDefault();if(k!=='jump')keys[k]=false};b.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,up))});
-$('start').addEventListener('click',()=>{if($('overlayTitle').textContent==='FASE CONCLUÍDA'){loadLevel()}else if($('overlayTitle').textContent==='JORNADA CONCLUÍDA'||$('overlayTitle').textContent==='FIM DE JOGO'){level=0;score=0;lives=3;loadLevel()}start()});
-loadLevel();drawWorld();
+function circle(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function sky(){let colors=stage.theme==='forest'?['#294d57','#d28a56']:stage.theme==='city'?['#364c5b','#d99364']:['#304d58','#e6aa72'];let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);circle(790,95,34,'#f8d58d');circle(790,95,43,'#f8d58d22')}
+function distantForest(){for(let i=0;i<14;i++){let x=((i*180-camera*.18)%(W+200)+W+200)%(W+200)-100;ctx.fillStyle=i%2?'#203f3d':'#285047';ctx.beginPath();ctx.moveTo(x,390);ctx.lineTo(x+52,220+(i%4)*25);ctx.lineTo(x+105,390);ctx.fill();rect(x+45,340,14,58,'#3b493e');circle(x+50,270+(i%4)*25,34,'#37624d')}}
+function distantCity(){for(let i=0;i<11;i++){let x=((i*145-camera*.23)%(W+200)+W+200)%(W+200)-90;let h=120+(i*37%100);rect(x,382-h,100,h,'#34464b');rect(x+7,390-h,86,h,'#506064');for(let r=0;r<3;r++)for(let c=0;c<3;c++)rect(x+17+c*23,405-h+r*26,9,13,'#e9c58a88');rect(x+42,382-h-17,15,17,'#3b4f51')}}
+function distantFuture(){for(let i=0;i<9;i++){let x=((i*180-camera*.2)%(W+220)+W+220)%(W+220)-90;rect(x,275,120,115,'#52676a');rect(x+9,284,102,95,'#d0b88c');rect(x+20,300,80,60,'#294d55');rect(x+26,306,68,48,i%2?'#bd7655':'#e5b35f');rect(x+35,316,50,4,'#fff0ce');rect(x+35,329,42,4,'#fff0ce')}}
+function backgroundDetails(){if(stage.theme==='forest'){distantForest();for(let i=0;i<5;i++){let x=((i*245-camera*.55)%(W+250)+W+250)%(W+250)-90;rect(x,350,8,100,'#4b3b2c');circle(x+2,333,38,'#42654b');circle(x-18,350,24,'#355d47')}}else if(stage.theme==='city'){distantCity();for(let i=0;i<5;i++){let x=((i*250-camera*.55)%(W+260)+W+260)%(W+260)-80;rect(x,344,7,106,'#3e3c39');circle(x+3,342,17,'#e0b674')}}else{distantFuture();for(let i=0;i<6;i++){let x=((i*220-camera*.6)%(W+220)+W+220)%(W+220)-60;rect(x,350,7,100,'#41544b');circle(x+2,340,27,'#47705b');rect(x-8,390,25,4,'#d8b46c')}}}
+function drawPlatform(p){let x=p[0],y=p[1],w=p[2],h=p[3];if(stage.theme==='forest'){rect(x,y,w,h,'#654b35');rect(x,y,w,8,'#87a66c');rect(x,y+9,w,4,'#4b754d');for(let a=14;a<w;a+=37)rect(x+a,y+22,3,9,'#9a7652')}else if(stage.theme==='city'){rect(x,y,w,h,'#596369');rect(x,y,w,8,'#d2a277');for(let a=18;a<w;a+=35){rect(x+a,y+17,17,3,'#7c898a');rect(x+a+5,y+25,3,7,'#414d53')}}else{rect(x,y,w,h,'#7d7562');rect(x,y,w,8,'#e6bd71');for(let a=18;a<w;a+=33){rect(x+a,y+18,18,3,'#a6a38c');rect(x+a+7,y+25,3,6,'#4d6b66')}}}
+function drawNPC(n){let x=n.x,y=468;ctx.save();ctx.translate(x,y);round(-12,-48,25,34,7,stage.theme==='forest'?'#d18d4d':stage.theme==='city'?'#54788a':'#6b937c');circle(0,-57,12,'#6c412e');round(-13,-69,26,8,4,'#302b2a');rect(-8,-18,7,18,'#302f35');rect(3,-18,7,18,'#302f35');round(-21,-43,10,20,4,'#6c412e');round(11,-43,10,20,4,'#6c412e');circle(4,-58,1.6,'#171717');ctx.restore();round(x-35,405,70,20,7,'#101b22cc');ctx.fillStyle='#f1d18a';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(n.name,x,419)}
+function drawShard(x,y,i){if(memories.includes(i))return;let bob=Math.sin(performance.now()/230+i*2)*5;ctx.save();ctx.translate(x,y+bob);ctx.shadowColor='#ffdb7c';ctx.shadowBlur=17;ctx.fillStyle='#ffdb7c';ctx.beginPath();ctx.moveTo(0,-15);ctx.lineTo(11,0);ctx.lineTo(0,15);ctx.lineTo(-11,0);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff2bc';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+function drawHazard(h){if(h.type==='roots'){ctx.fillStyle='#41613f';ctx.beginPath();ctx.moveTo(h.x,h.y+h.h);ctx.lineTo(h.x+11,h.y-8);ctx.lineTo(h.x+22,h.y+h.h);ctx.lineTo(h.x+32,h.y-7);ctx.lineTo(h.x+h.w,h.y+h.h);ctx.fill()}else if(h.type==='crate'){rect(h.x,h.y-15,h.w,h.h+15,'#9d6843');rect(h.x+4,h.y-11,h.w-8,4,'#d4a16b');rect(h.x+7,h.y-7,3,h.h+2,'#583e32');rect(h.x+h.w-10,h.y-7,3,h.h+2,'#583e32')}else{rect(h.x,h.y-13,h.w,h.h+13,'#c18a51');rect(h.x+4,h.y-9,h.w-8,5,'#f0c57e');circle(h.x+9,h.y+h.h,4,'#27343a');circle(h.x+h.w-9,h.y+h.h,4,'#27343a')}}
+function drawGate(){let x=stage.gate;ctx.save();ctx.shadowColor='#ffdf8b';ctx.shadowBlur=22;round(x,343,45,125,13,'#e4b55c');ctx.shadowBlur=0;round(x+7,352,31,108,10,'#293b41');circle(x+22,405,9,'#f8d78b');ctx.fillStyle='#f9e2a4';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('SAÍDA',x+22,330);ctx.restore()}
+function drawPlayer(){let p=player;ctx.save();ctx.translate(p.x,p.y);if(p.inv>0&&Math.floor(performance.now()/90)%2)ctx.globalAlpha=.45;round(3,9,25,34,7,'#d28d5c');round(2,0,26,18,8,'#302321');round(6,2,18,14,6,'#68412d');rect(9,20,3,3,'#171717');rect(21,20,3,3,'#171717');rect(14,27,8,2,'#6b332d');round(0,41,14,7,3,'#273340');round(18,41,14,7,3,'#273340');round(-3,26,7,17,4,'#c98254');round(27,26,7,17,4,'#c98254');rect(8,12,15,4,'#e6b66b');ctx.restore()}
+function drawWorld(){sky();backgroundDetails();ctx.save();ctx.translate(-camera,0);stage.platforms.forEach(drawPlatform);stage.hazards.forEach(drawHazard);stage.npcs.forEach(drawNPC);stage.shards.forEach((s,i)=>drawShard(s[0],s[1],i));drawGate();drawPlayer();ctx.restore()}
+function overlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function triggerDialogue(){stage.npcs.forEach((n,i)=>{if(!dialogueSeen.includes(i)&&Math.abs(player.x+player.w/2-n.x)<63){dialogueSeen.push(i);toast(n.name,n.line,5000)}})}
+function loseLife(){lives--;el('lifeCount').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);if(lives<=0){showCard('FIM DE JOGO','Quase lá.','As memórias encontradas continuam nesta fase. Tente novamente, use os saltos e chegue ao portal.','TENTAR DE NOVO')}else{resetPlayer();player.inv=1.8;toast('CUIDADO!','Você perdeu uma vida. Continue a jornada.',2200)}}
+function completeStage(){if(memories.length<3){toast('AINDA FALTAM MEMÓRIAS','Encontre os brilhos dourados antes de sair.',2600);player.x=stage.gate-45;return}if(stageIndex===stages.length-1){showCard('JORNADA CONCLUÍDA','A memória segue viva.','Você completou as três etapas e reuniu '+(stages.length*3)+' memórias. História se aprende, se compartilha e se transforma em ação.','JOGAR DE NOVO')}else{showCard('FASE CONCLUÍDA','Um caminho abre outro.','Memórias reunidas. Agora avance para: '+stages[stageIndex+1].name+'.','PRÓXIMA FASE')}}
+function update(dt){let p=player;p.vx=((keys.right?1:0)-(keys.left?1:0))*270;p.x+=p.vx*dt;p.vy+=1500*dt;p.y+=p.vy*dt;p.ground=false;stage.platforms.forEach(a=>{let b={x:a[0],y:a[1],w:a[2],h:a[3]};if(p.vy>=0&&p.x+p.w>b.x&&p.x<b.x+b.w&&p.y+p.h>=b.y&&p.y+p.h-p.vy*dt<=b.y){p.y=b.y-p.h;p.vy=0;p.ground=true}});if(p.y>H+80){loseLife();return}p.x=Math.max(0,Math.min(stage.width-p.w,p.x));stage.hazards.forEach(h=>{if(overlap(p,{x:h.x,y:h.y-7,w:h.w,h:h.h+8})&&p.inv<=0)loseLife()});stage.shards.forEach((s,i)=>{if(!memories.includes(i)&&Math.hypot(p.x+15-s[0],p.y+22-s[1])<29){memories.push(i);updateHud();toast('MEMÓRIA ENCONTRADA',i===0?'Mais uma história preservada. Continue.':'Fragmento recuperado. A rota está quase completa.',2400)}});triggerDialogue();if(p.inv>0)p.inv=Math.max(0,p.inv-dt);if(p.x>stage.gate-15)completeStage();camera=Math.max(0,Math.min(stage.width-W+50,p.x-330));elapsed=(performance.now()-levelStart)/1000;let total=Math.floor(elapsed),m=String(Math.floor(total/60)).padStart(2,'0'),s=String(total%60).padStart(2,'0');el('clock').textContent=m+':'+s}
+function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.032);last=now;update(dt);drawWorld();if(running)requestAnimationFrame(loop)}
+function jump(){if(running&&player.ground){player.vy=-625;player.ground=false}}
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup',' '].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')keys.left=true;if(k==='arrowright'||k==='d')keys.right=true;if(k===' '||k==='arrowup'||k==='w')jump()});
+document.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.left=false;if(k==='arrowright'||k==='d')keys.right=false});
+document.querySelectorAll('.pad').forEach(btn=>{let k=btn.dataset.key;let down=e=>{e.preventDefault();if(k==='jump')jump();else keys[k]=true};let up=e=>{e.preventDefault();if(k!=='jump')keys[k]=false};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,up))});
+el('action').addEventListener('click',()=>{let label=el('action').textContent;if(label==='PRÓXIMA FASE'){stageIndex++;loadStage()}else if(label==='JOGAR DE NOVO'||label==='TENTAR DE NOVO'){if(label==='JOGAR DE NOVO'){stageIndex=0;lives=3}loadStage()}begin()});
+loadStage();drawWorld();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
