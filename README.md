@@ -1,44 +1,35 @@
-# Memória em Movimento
+# Rota da Liberdade
 
-Jogo educativo 2D para a Semana da Consciência Negra — 3º ano do Ensino Médio.
+Jogo de plataforma 2D para a Semana da Consciência Negra — 3º ano do Ensino Médio.
 
-**Proposta 5: Linha do Tempo Interativa — História e resistência negra.**
+**Tema:** história, memória e resistência negra no Brasil.
 
 ## Abrir o jogo
 
-Depois de ativar o GitHub Pages, o jogo ficará disponível em: https://alefsoaresvp-sudo.github.io/tecnico/
+Depois de ativar o GitHub Pages, o jogo ficará disponível em:
+https://alefsoaresvp-sudo.github.io/tecnico/
 
-## Como publicar uma primeira vez
-
-1. Abra [Configurações do GitHub Pages](https://github.com/alefsoaresvp-sudo/tecnico/settings/pages).
-2. Em **Build and deployment**, escolha **GitHub Actions** como Source.
-3. Abra [Actions — Publicar jogo no GitHub Pages](https://github.com/alefsoaresvp-sudo/tecnico/actions/workflows/pages.yml) e clique em **Run workflow** na branch `main`.
-4. Quando o processo ficar verde/concluído, abra o endereço do jogo acima.
-
-O workflow já está no repositório. Essa seleção inicial nas configurações é necessária porque o GitHub Pages ainda não estava habilitado no repositório.
+Para publicar a primeira vez, abra [Configurações do GitHub Pages](https://github.com/alefsoaresvp-sudo/tecnico/settings/pages), escolha **GitHub Actions** como origem de publicação e salve. O workflow de publicação está em `.github/workflows/pages.yml`. Acompanhe a execução em [Actions](https://github.com/alefsoaresvp-sudo/tecnico/actions).
 
 ## Como jogar
 
-1. Inicie a jornada.
-2. Em cada capítulo, organize os acontecimentos do mais antigo para o mais recente.
-3. Arraste um cartão para uma posição ou toque no cartão e depois no espaço desejado.
-4. Confira a sequência para desbloquear os registros históricos.
-5. Leia as explicações e avance para o próximo capítulo.
+- Use **A / D** ou **← / →** para andar.
+- Use **ESPAÇO** ou **↑** para pular.
+- No celular, use os botões na tela.
+- Colete os três fragmentos brilhantes de cada fase e alcance o portal.
+- Converse com os personagens: eles apresentam fatos históricos em falas curtas.
 
-## Conteúdo
+## A experiência
 
-São quatro capítulos e onze marcos históricos selecionados entre 1695 e 2023. O jogo traz fontes públicas oficiais e legislação brasileira. A linha do tempo é uma seleção didática, não uma lista exaustiva da história da população negra no Brasil.
+A aventura tem três cenários diferentes: os caminhos de resistência de Palmares, uma cidade no período pós-abolição e um espaço contemporâneo de memória e educação. Cada fase tem obstáculos, plataformas, personagens e diálogos próprios. A partida é curta e não exige cadastro, instalação ou explicação externa.
 
-## Requisitos
+## Tecnologia
 
-Nenhuma instalação, conta, banco de dados ou biblioteca externa para jogar. O jogo é executado em HTML, CSS e JavaScript no próprio navegador e funciona em computador e celular.
-
-## Privacidade
-
-O progresso é salvo apenas no armazenamento local do navegador (`localStorage`). Nenhum cadastro ou dado pessoal é solicitado.
+HTML, CSS e JavaScript puro, em um único arquivo principal (`index.html`). Não utiliza bibliotecas externas, servidor ou banco de dados.
 
 ## Arquivos
 
 - `index.html` — jogo completo.
-- `FICHA_DO_JOGO.md` — objetivo, regras, capítulos, tecnologias e fontes para a apresentação escolar.
-- `.github/workflows/pages.yml` — publicação automática no GitHub Pages.
+- `FICHA_DO_JOGO.md` — proposta, regras, objetivos e fontes.
+- `.github/workflows/pages.yml` — publicação no GitHub Pages.
+
