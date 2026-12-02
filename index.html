@@ -120,7 +120,7 @@ function jump(){if(running&&player.ground){player.vy=-625;player.ground=false}}
 document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup',' '].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')keys.left=true;if(k==='arrowright'||k==='d')keys.right=true;if(k===' '||k==='arrowup'||k==='w')jump()});
 document.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.left=false;if(k==='arrowright'||k==='d')keys.right=false});
 document.querySelectorAll('.pad').forEach(btn=>{let k=btn.dataset.key;let down=e=>{e.preventDefault();if(k==='jump')jump();else keys[k]=true};let up=e=>{e.preventDefault();if(k!=='jump')keys[k]=false};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,up))});
-el('action').addEventListener('click',()=>{let label=el('action').textContent;if(label==='PRÓXIMA FASE'){stageIndex++;loadStage()}else if(label==='JOGAR DE NOVO'||label==='TENTAR DE NOVO'){if(label==='JOGAR DE NOVO'){stageIndex=0;lives=3}loadStage()}begin()});
+el('action').addEventListener('click',()=>{let label=el('action').textContent;if(label==='PRÓXIMA FASE'){stageIndex++;loadStage()}else if(label==='JOGAR DE NOVO'||label==='TENTAR DE NOVO'){if(label==='JOGAR DE NOVO'){stageIndex=0;lives=3}else{lives=3}loadStage()}begin()});
 loadStage();drawWorld();
 })();
 </script>
