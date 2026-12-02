@@ -6,8 +6,16 @@ Jogo educativo 2D para a Semana da Consciência Negra — 3º ano do Ensino Méd
 
 ## Abrir o jogo
 
-- Com a publicação ativada: https://alefsoaresvp-sudo.github.io/tecnico/
-- Localmente: abra index.html em um navegador atualizado.
+Depois de ativar o GitHub Pages, o jogo ficará disponível em: https://alefsoaresvp-sudo.github.io/tecnico/
+
+## Como publicar uma primeira vez
+
+1. Abra [Configurações do GitHub Pages](https://github.com/alefsoaresvp-sudo/tecnico/settings/pages).
+2. Em **Build and deployment**, escolha **GitHub Actions** como Source.
+3. Abra [Actions — Publicar jogo no GitHub Pages](https://github.com/alefsoaresvp-sudo/tecnico/actions/workflows/pages.yml) e clique em **Run workflow** na branch `main`.
+4. Quando o processo ficar verde/concluído, abra o endereço do jogo acima.
+
+O workflow já está no repositório. Essa seleção inicial nas configurações é necessária porque o GitHub Pages ainda não estava habilitado no repositório.
 
 ## Como jogar
 
@@ -23,18 +31,14 @@ São quatro capítulos e onze marcos históricos selecionados entre 1695 e 2023.
 
 ## Requisitos
 
-Nenhuma instalação, conta, banco de dados ou biblioteca externa. O jogo é executado em HTML, CSS e JavaScript no próprio navegador e funciona em computador e celular.
-
-## Publicação
-
-O repositório inclui um fluxo do GitHub Actions para publicar o conteúdo pelo GitHub Pages quando houver atualização na branch main.
+Nenhuma instalação, conta, banco de dados ou biblioteca externa para jogar. O jogo é executado em HTML, CSS e JavaScript no próprio navegador e funciona em computador e celular.
 
 ## Privacidade
 
-O progresso é salvo apenas no armazenamento local do navegador (localStorage). Nenhum cadastro ou dado pessoal é solicitado.
+O progresso é salvo apenas no armazenamento local do navegador (`localStorage`). Nenhum cadastro ou dado pessoal é solicitado.
 
 ## Arquivos
 
-- index.html — jogo completo.
-- FICHA_DO_JOGO.md — objetivo, regras, capítulos, tecnologias e fontes para a apresentação escolar.
-- .github/workflows/pages.yml — publicação automática no GitHub Pages.
+- `index.html` — jogo completo.
+- `FICHA_DO_JOGO.md` — objetivo, regras, capítulos, tecnologias e fontes para a apresentação escolar.
+- `.github/workflows/pages.yml` — publicação automática no GitHub Pages.
