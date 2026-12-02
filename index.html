@@ -17,11 +17,70 @@
 [hidden]{display:none!important}
 @media(max-width:680px){body{padding:8px}.mast{align-items:center;padding-bottom:10px}.mark{width:36px;height:36px;font-size:18px}.brand h1{font-size:23px}.school{font-size:10px}.hud{height:53px;padding:0 10px}.chapter strong{font-size:14px}.stats{gap:8px;font-size:9px}.stats b{font-size:11px}.stage{min-height:220px}.footbar{padding:9px 10px;min-height:58px}.help{display:none}.controls{display:flex}.progress{width:116px}.card{padding:22px 20px}.bossCard{padding:16px}.question{font-size:21px!important}.answer{padding:9px;font-size:11px}.credits{font-size:9px}}
 @media(max-width:390px){.stats{gap:6px}.stage{min-height:204px}.mission strong{font-size:12px}.progress{width:95px}}
+
+/* Ajustes de usabilidade e desempenho em telas pequenas */
+.fullscreenBtn{flex:0 0 40px;width:40px;height:40px;border:1px solid #829078;background:#314638;color:#f2e8cd;font:22px Georgia;cursor:pointer;touch-action:manipulation}
+.fullscreenBtn:hover{background:#405b46}
+.fullscreenBtn:focus-visible,.ctrl:focus-visible,.primary:focus-visible,.answer:focus-visible{outline:3px solid #e8bd70;outline-offset:2px}
+.game:fullscreen,.game:-webkit-full-screen{width:100vw;height:100dvh;max-width:none;border:0;border-radius:0;display:flex;flex-direction:column;background:#18231f}
+.game:fullscreen .hud,.game:-webkit-full-screen .hud,.game:fullscreen .footbar,.game:-webkit-full-screen .footbar{flex:0 0 auto}
+.game:fullscreen .stage,.game:-webkit-full-screen .stage{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto}
+.game:fullscreen canvas,.game:-webkit-full-screen canvas{width:100%;height:100%}
+body.immersive{padding:0;overflow:hidden;background:#18231f}
+body.immersive .app{width:100%;margin:0}
+body.immersive .mast,body.immersive .credits{display:none}
+@media(max-width:680px){
+ body{padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ .stage{height:56.25vw;min-height:190px;max-height:52vh;aspect-ratio:auto}
+ .toolbar{gap:7px;padding-left:9px;padding-right:8px}
+ .chapter{flex:1;min-width:0}
+ .chapter strong{max-width:100%;font-size:clamp(12px,3.6vw,15px)}
+ .stats{flex:0 0 auto;gap:8px}
+ .stats span{font-size:0}
+ .stats b{font-size:12px;margin-left:0}
+ .bossStatus{font-size:9px!important}
+ .bossStatus b{font-size:11px!important}
+ .fullscreenBtn{width:38px;height:38px;flex-basis:38px;font-size:21px}
+ .ctrl{height:50px;min-width:54px;padding:0 12px;font-size:23px;border-radius:5px}
+ .ctrl.jump{min-width:88px;font-size:11px}
+ .controls{gap:9px}
+ .footbar{gap:8px}
+ .mission{flex:1;min-width:0}
+ .mission strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .progress{width:min(125px,34vw)}
+ .overlay{padding:10px}
+ .card{max-height:calc(100% - 10px);overflow-y:auto}
+ .bossCard{max-height:calc(100% - 10px)}
+ .answer{min-height:43px;align-items:center}
+ .primary{min-height:46px}
+}
+@media(max-width:390px){
+ .stats{gap:6px}
+ .stats span:nth-child(3){display:none}
+ .stage{min-height:180px}
+ .controls{gap:6px}
+ .ctrl{height:48px;min-width:50px}
+ .ctrl.jump{min-width:78px}
+ .fullscreenBtn{height:36px;width:36px;flex-basis:36px}
+ .mission strong{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ body{padding:4px}
+ .mast,.credits{display:none}
+ .app{width:100%}
+ .stage{min-height:0;height:calc(100dvh - 126px);max-height:none;aspect-ratio:auto}
+ .game{height:calc(100dvh - 8px);display:flex;flex-direction:column}
+ .hud,.footbar{flex:0 0 auto}
+ .controls{display:flex}
+ .ctrl{height:42px;min-width:48px}
+ .ctrl.jump{min-width:78px}
+}
+
 </style></head>
 <body><main class="app">
 <header class="mast"><div class="brand"><div class="mark">RL</div><div><small>Uma aventura sobre memória e resistência</small><h1>Rota da Liberdade</h1></div></div><div class="school">Semana da Consciência Negra · 3º ano</div></header>
 <section class="game">
-<div class="hud"><div class="chapter"><small id="chapterNo">CAPÍTULO 01 · 03</small><strong id="chapterName">Palmares — território de resistência</strong></div><div class="stats"><span>MEMÓRIAS <b id="memories">0/3</b></span><span>VIDAS <b id="lives">♥♥♥</b></span><span>TEMPO <b id="time">00:00</b></span><span class="bossStatus" id="bossStatus">CHEFE <b id="bossLives">♥♥♥</b></span></div></div>
+<div class="hud"><div class="chapter"><small id="chapterNo">CAPÍTULO 01 · 03</small><strong id="chapterName">Palmares — território de resistência</strong></div><div class="stats"><span>MEMÓRIAS <b id="memories">0/3</b></span><span>VIDAS <b id="lives">♥♥♥</b></span><span>TEMPO <b id="time">00:00</b></span><span class="bossStatus" id="bossStatus">CHEFE <b id="bossLives">♥♥♥</b></span></div><button type="button" class="fullscreenBtn" id="fullscreenBtn" aria-label="Ativar tela cheia" title="Tela cheia">⛶</button></div>
 <div class="stage"><canvas id="gameCanvas" width="960" height="540" aria-label="Jogo de plataforma 2D"></canvas>
 <div id="toast" class="toast"><b id="toastTitle"></b><span id="toastText"></span></div>
 <div id="overlay" class="overlay"><section class="card" id="introCard"><div class="eyebrow" id="cardEyebrow">A HISTÓRIA É UM CAMINHO VIVO</div><h2 id="cardTitle">Há histórias que tentaram apagar.</h2><p id="cardText">Atravesse três paisagens da história negra no Brasil. Encontre fragmentos de memória, conheça quem mantém essas histórias vivas e enfrente o Guardião do Esquecimento.</p><div class="instruction" id="cardInstruction"><b>CONTROLES</b> &nbsp; <span class="key">A</span> <span class="key">D</span> andar &nbsp; <span class="key">ESPAÇO</span> pular. No celular, use os botões na tela. Reúna as 3 memórias de cada fase.</div><button class="primary" id="mainAction">Começar a jornada</button><p class="note" id="cardNote">Uma experiência curta. Sem cadastro. Feita para jogar e descobrir.</p></section>
@@ -84,10 +143,42 @@ function loop(t){if(!running)return;let dt=Math.min((t-last)/1000,.034);last=t;u
 function jump(){if(running&&mode==='play'&&hero.ground){hero.vy=-618;hero.ground=false}}
 document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup',' '].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')keys.left=true;if(k==='arrowright'||k==='d')keys.right=true;if(k===' '||k==='arrowup'||k==='w')jump()});
 document.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.left=false;if(k==='arrowright'||k==='d')keys.right=false});
-document.querySelectorAll('.ctrl').forEach(b=>{let k=b.dataset.control,down=e=>{e.preventDefault();if(k==='jump')jump();else keys[k]=true},up=e=>{e.preventDefault();if(k!=='jump')keys[k]=false};b.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,up))});
+function clearKeys(){keys.left=false;keys.right=false}
+document.querySelectorAll('.ctrl').forEach(b=>{
+ const k=b.dataset.control;
+ const down=e=>{e.preventDefault();if(k==='jump')jump();else keys[k]=true;try{b.setPointerCapture(e.pointerId)}catch(_){}};
+ const up=e=>{e.preventDefault();if(k!=='jump')keys[k]=false};
+ b.addEventListener('pointerdown',down);
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,up));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+});
+window.addEventListener('blur',clearKeys);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys()});
+const fullBtn=$('fullscreenBtn');
+async function toggleFullscreen(){
+ const target=document.querySelector('.game');
+ try{
+  if(!document.fullscreenElement){
+   if(!target.requestFullscreen){toast('TELA CHEIA INDISPONÍVEL','Gire o aparelho para a horizontal ou use o navegador em tela cheia.',3200);return}
+   await target.requestFullscreen();
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}
+  }else{await document.exitFullscreen()}
+ }catch(_){toast('NÃO FOI POSSÍVEL ABRIR TELA CHEIA','Este navegador pode não permitir tela cheia para esta página.',3200)}
+}
+fullBtn.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>{
+ const active=!!document.fullscreenElement;
+ document.body.classList.toggle('immersive',active);
+ fullBtn.textContent=active?'×':'⛶';
+ fullBtn.setAttribute('aria-label',active?'Sair da tela cheia':'Ativar tela cheia');
+ clearKeys();
+ fit();
+});
+
 $('mainAction').onclick=action;$('bossNext').onclick=bossContinue;
-function fit(){let d=Math.min(devicePixelRatio||1,2);C.width=W*d;C.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+function fit(){let d=Math.min(devicePixelRatio||1,window.innerWidth<700?1.5:2);C.width=Math.round(W*d);C.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);draw()}
 addEventListener('resize',fit);
+addEventListener('orientationchange',()=>setTimeout(fit,100));
 loadLevel();showCard('Há histórias que tentaram apagar.','Atravesse três paisagens da história negra no Brasil. Encontre fragmentos de memória, conheça quem mantém essas histórias vivas e enfrente o Guardião do Esquecimento.','A HISTÓRIA É UM CAMINHO VIVO','Começar a jornada','Uma experiência curta. Sem cadastro. Feita para jogar e descobrir.');fit();
 })();
 </script></body></html>
