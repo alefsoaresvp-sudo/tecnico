@@ -1,41 +1,53 @@
 # Ficha do jogo — Rota da Liberdade
 
-**Proposta escolhida:** 5 — Linha do Tempo Interativa, adaptada para uma aventura de plataforma 2D.  
+**Proposta escolhida:** 5 — Linha do Tempo Interativa, reinterpretada como aventura de plataforma 2D com confronto final de perguntas.  
 **Tema:** história, memória e resistência negra no Brasil.  
 **Público:** 3º ano do Ensino Médio.  
-**Formato:** jogo digital 2D para navegador, em computador ou celular.  
+**Formato:** jogo digital 2D para navegador, em computador e celular.  
 **Integrantes do grupo:** preencher com os nomes dos participantes.
 
 ## Objetivo
 
-Apresentar, de forma breve e interativa, momentos da história e da resistência negra no Brasil. O jogador percorre três ambientes históricos, reúne fragmentos de memória e encontra personagens que contextualizam os acontecimentos.
+Apresentar momentos da história e da resistência negra no Brasil por meio de exploração, pequenas interações e um desafio final de conhecimento. O jogador percorre três ambientes, reúne fragmentos de memória e enfrenta simbolicamente o apagamento histórico.
 
 ## Como funciona
 
-A experiência é uma aventura de plataforma 2D com três fases visualmente diferentes:
-1. **Palmares — caminhos de resistência:** apresenta os quilombos como espaços de organização, comunidade e resistência à escravidão.
-2. **1888 — liberdade em disputa:** contextualiza a assinatura da Lei Áurea e lembra que a abolição legal não eliminou as desigualdades.
-3. **Hoje — memória que transforma:** destaca a importância do ensino da história e da cultura afro-brasileira e da continuidade da luta por igualdade.
+A aventura tem três capítulos com cenários, obstáculos, personagens e plataformas diferentes:
 
-Em cada fase, o jogador coleta três fragmentos brilhantes e alcança o portal de saída. Personagens encontrados pelo caminho apresentam informações curtas em diálogos automáticos. Cada cenário possui um desenho, obstáculos e distribuição de plataformas próprios.
+1. **Palmares — território de resistência:** apresenta os quilombos como espaços de organização, comunidade e resistência. O cenário remete à paisagem da Serra da Barriga.
+2. **1888 — liberdade em disputa:** contextualiza a Lei Áurea, assinada em 13 de maio de 1888, e destaca que a abolição jurídica não criou, por si só, políticas amplas de inclusão social.
+3. **Hoje — memória que transforma:** aborda a presença da história e da cultura afro-brasileira no currículo escolar e a importância da memória na construção do futuro.
+
+Em cada capítulo, o jogador controla uma personagem, salta entre plataformas, evita obstáculos e coleta três fragmentos brilhantes. Personagens ficcionais de apoio apresentam informações curtas quando o jogador se aproxima deles. Depois dos três capítulos, começa o confronto com o **Guardião do Esquecimento**, uma figura simbólica que representa o apagamento da memória histórica.
+
+## Confronto final
+
+O chefe possui três pontos de energia. Para enfraquecê-lo, o jogador responde a três perguntas de múltipla escolha sobre:
+- A localização do Quilombo dos Palmares;
+- O que a Lei Áurea de 1888 determinou;
+- O conteúdo da Lei nº 10.639/2003.
+
+Cada resposta correta reduz um ponto de energia do chefe. Quando a resposta está incorreta, o jogo mostra a alternativa correta e uma explicação contextualizada; o jogador pode tentar novamente. As explicações incluem links para as fontes institucionais.
 
 ## Regras e controles
 
 - **Mover:** teclas A e D ou setas esquerda e direita.
 - **Pular:** barra de espaço, seta para cima ou W.
 - **Celular:** botões de direção e pulo na tela.
-- Reunir os três fragmentos de memória para liberar a saída.
-- Evitar os obstáculos; o personagem possui três vidas.
-- Completar uma fase libera a seguinte.
+- Coletar três fragmentos para liberar a passagem de cada capítulo.
+- Evitar obstáculos; a personagem começa com três vidas.
+- No confronto final, escolher a alternativa correta para reduzir a energia do chefe.
 
 ## Recursos
 
-- Três mapas com identidade visual e desenho de percurso diferentes.
-- Personagem controlável, plataformas, saltos, obstáculos e itens colecionáveis.
-- Personagens não jogáveis (NPCs) com diálogos históricos curtos.
-- Objetivo e controles visíveis dentro da própria tela de jogo.
+- Três cenários com identidade visual própria.
+- Personagem com animação de movimento, salto e direção.
+- Plataformas, obstáculos, fragmentos colecionáveis e passagens.
+- Personagens não jogáveis com diálogos curtos.
+- Chefe final animado e desafio com três perguntas históricas.
+- Feedback imediato, explicações das respostas e links de referência.
 - Interface responsiva para computador e celular.
-- Partida curta, sem cadastro, sem instalação e sem necessidade de explicação externa.
+- Partida curta, sem cadastro ou instalação.
 
 ## Tecnologias
 
@@ -43,9 +55,9 @@ HTML, CSS e JavaScript puro. O jogo é executado diretamente no navegador e pode
 
 ## Fontes de pesquisa
 
-- Fundação Cultural Palmares — [Zumbi dos Palmares](https://www.gov.br/palmares/pt-br/assuntos/noticias/zumbi-dos-palmares)
-- Senado Federal — [Lei nº 3.353/1888, Lei Áurea](https://legis.senado.leg.br/norma/545155/publicacao/15723556)
-- Presidência da República — [Constituição Federal de 1988](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm)
-- Presidência da República — [Lei nº 10.639/2003](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.639.htm)
+- Fundação Cultural Palmares — [20 de novembro e memória de Zumbi dos Palmares](https://www.gov.br/palmares/pt-br/departamentos/protecao-preservacao-e-articulacao/serra-da-barriga-1/20-de-novembro)
+- Ministério dos Direitos Humanos e da Cidadania — [Quilombo dos Palmares](https://www.gov.br/mdh/pt-br/navegue-por-temas/memoria-e-verdade-da-escravidao/acao/lugares-de-memoria/quilombo-dos-palmares)
+- Presidência da República — [Lei nº 3.353, de 13 de maio de 1888 — Lei Áurea](https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm)
+- Presidência da República — [Lei nº 10.639, de 9 de janeiro de 2003](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.639.htm)
 
 > O jogo apresenta uma seleção didática de contextos históricos. Não pretende resumir toda a história, a cultura ou as formas de resistência da população negra no Brasil.
